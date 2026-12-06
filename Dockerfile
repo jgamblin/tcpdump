@@ -7,7 +7,8 @@ LABEL org.opencontainers.image.authors="Jerry Gamblin"
 
 # hadolint ignore=DL3008
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends tcpdump && \
+    apt-get install -y --no-install-recommends libcap2-bin procps tcpdump && \
+    setcap cap_net_raw=ep /usr/bin/tcpdump && \
     rm -rf /var/lib/apt/lists/*
 
 RUN mkdir /pcap && \
