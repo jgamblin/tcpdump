@@ -16,9 +16,9 @@ RUN mkdir /pcap && \
 
 WORKDIR /pcap
 
-USER captureuser
+USER 1000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD pgrep tcpdump || exit 1
+    CMD ["sh", "-c", "pgrep tcpdump || exit 1"]
 
 CMD ["tcpdump", "-G", "900", "-w", "%Y-%m-%d_%H:%M:%S.pcap", "-W", "96"]
