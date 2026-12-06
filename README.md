@@ -36,6 +36,7 @@ docker run -v ~/pcap:/pcap --net=host -d tcpdump
 ## Security Notes
 
 - Runs as non-root user `captureuser` (UID 1000)
+- `tcpdump` has the `NET_RAW` file capability so it can capture without root. Dropping `NET_RAW` or setting `--security-opt no-new-privileges` prevents capture
 - Requires `--net=host` for host network capture
 - PCAP files are written to `/pcap` — mount a volume to persist
 
